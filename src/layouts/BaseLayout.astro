@@ -7,7 +7,11 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
-  /** Absolute URL of the canonical page (used for og:url + rel=canonical). */
+  /**
+   * Absolute canonical URL (rel=canonical and og:url). When omitted, the
+   * layout emits a self-referencing https://www.rrfps.com URL with the
+   * trailing slash used in the sitemap. Pass this only to override that.
+   */
   canonical?: string;
   /** Absolute URL of the social-share image. */
   image?: string;
@@ -64,6 +68,17 @@ const clarityProjectId = isProd
   ? import.meta.env.PUBLIC_CLARITY_PROJECT_ID?.trim() || DEFAULT_CLARITY_PROJECT_ID
   : undefined;
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION?.trim();
+
+// Default canonical matches the sitemap: absolute www.rrfps.com URL, trailing
+// slash on every path (home is already "/"). A page that passes `canonical`
+// keeps that exact string — blog posts, service areas, and the privacy policy
+// already do.
+const siteOrigin = Astro.site ?? new URL('https://www.rrfps.com');
+const canonicalPath =
+  Astro.url.pathname.length > 1 && !Astro.url.pathname.endsWith('/')
+    ? `${Astro.url.pathname}/`
+    : Astro.url.pathname || '/';
+const canonicalHref = canonical ?? new URL(canonicalPath, siteOrigin).href;
 ---
 
 <!doctype html>
@@ -85,8 +100,8 @@ const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION?.trim();
       />
     )}
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
-    {canonical && <link rel="canonical" href={canonical} />}
-    {canonical && <meta property="og:url" content={canonical} />}
+    <link rel="canonical" href={canonicalHref} />
+    <meta property="og:url" content={canonicalHref} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

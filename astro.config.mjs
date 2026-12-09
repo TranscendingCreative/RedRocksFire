@@ -43,12 +43,17 @@ export default defineConfig({
   // `export const prerender = false` — currently just /api/contact, which
   // sends contact-form mail through Resend as a Vercel Function.
   adapter: vercel(),
-  // Mirrors the redirects in vercel.json. With the Vercel adapter the build
-  // ships Vercel Build Output (.vercel/output/config.json) and Vercel's docs
-  // recommend framework-native redirects over vercel.json for Astro, so these
-  // are emitted as real 301 routes by the adapter. Only the bare path is
-  // listed: Astro treats '/contact-us/' as the same route, so the
-  // trailing-slash variant still relies on vercel.json — verify on a preview.
+  // Mirrors the path redirects in vercel.json. With the Vercel adapter the
+  // build ships Vercel Build Output (.vercel/output/config.json) and Vercel's
+  // docs recommend framework-native redirects over vercel.json for Astro, so
+  // these are emitted as real 301 routes by the adapter. Only the bare path
+  // is listed: Astro treats '/contact-us/' as the same route, so the
+  // trailing-slash variant still relies on vercel.json.
+  //
+  // The permanent host redirect from red-rocks-fire.vercel.app to
+  // https://www.rrfps.com also lives only in vercel.json. Astro redirects
+  // cannot match on the request host, and that rule must not apply to
+  // preview or branch *.vercel.app URLs.
   redirects: {
     '/contact-us': { status: 301, destination: '/contact' },
   },
