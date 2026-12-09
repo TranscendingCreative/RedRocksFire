@@ -36,7 +36,7 @@ interface Props {
 const {
   title,
   description = 'Red Rocks Fire Protection — Colorado fire safety inspections, sprinkler systems, and 24/7 monitoring.',
-  canonical,
+  canonical: canonicalProp,
   image,
   type = 'website',
   publishDate,
@@ -47,6 +47,11 @@ const {
   noindex = false,
   nofollow = false,
 } = Astro.props;
+
+// Every page gets a canonical pointing at www.rrfps.com, so copies served on
+// other hosts (like the old red-rocks-fire.vercel.app dev URL) defer to it.
+const canonical =
+  canonicalProp ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined);
 
 // Launch integrations. PUBLIC_* vars are inlined at build time, so changing
 // one in Vercel needs a redeploy.
