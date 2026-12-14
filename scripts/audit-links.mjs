@@ -65,7 +65,7 @@ const ROUTES = new Set([
   '/services/consulting-services', '/services/24-hour-service',
   // Leadership
   '/meet-the-team', '/meet-the-team/brian-kakac',
-  '/meet-the-team/jeff-kakac', '/meet-the-team/nick-ayde',
+  '/meet-the-team/jeff-kakac',
   '/meet-the-team/alicia-plescia', '/meet-the-team/lisa-cordova',
   '/meet-the-team/dale-litreal', '/meet-the-team/lowell-hines',
   // Dynamic prefixes (individual slugs are runtime-generated)
