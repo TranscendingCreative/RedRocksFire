@@ -5,7 +5,7 @@
  * Section order:
  *   0. Page-title banner (hero + breadcrumbs)
  *   1. CEO quote box — 2 columns (Brian photo + big-red-quote block)
- *   2. Team grid — 2 columns × 4 rows. Each row: portrait,
+ *   2. Team grid — 2 columns × 3 rows. Each row: portrait,
  *      role + name, red divider, social
  *      icons revealed on hover. Title: "Strong Foundations. Strong
  *      Team." with the small red diamond-icon eyebrow "our leadership
@@ -32,11 +32,10 @@ const heroBg = '/images/red-rocks-fire-protection-multi-family-hero.webp';
 const brianPhoto = '/images/brian-kakac-ceo-rrrfps-onsite-property-inspection.webp';
 const ctaBg = '/images/meet-our-team-rrfps-cta-banner-bg.webp';
 
-/** Section 2 — team grid. Same 8 names + roles from the reference image. */
+/** Section 2 — team grid. Two cards per row; order is the on-page reading order. */
 const team = [
   { role: 'CEO',                      name: 'Brian Kakac',     href: '/meet-the-team/brian-kakac/', photo: '/images/team-members/brian-kakac-ceo-redrocks-fire-protection-services.webp', linkedinUrl: 'https://www.linkedin.com/in/brian-kakac-b9315665/' },
   { role: 'Operations Manager',       name: 'Jeff Kakac',      href: '/meet-the-team/jeff-kakac/', photo: '/images/team-members/jeff-kakac-red-rocks-fire-protection-services.webp', linkedinUrl: 'https://www.linkedin.com/in/jeff-kakac-ab0b90144/' },
-  { role: 'Sales',                    name: 'Nick Ayde',       href: '/meet-the-team/nick-ayde/', photo: '/images/team-members/nick-ayde-red-rocks-fIre-protection-services.webp', linkedinUrl: 'https://www.linkedin.com/in/nickaydefireprotection/' },
   { role: 'Financial Manager',        name: 'Lisa Cordova',    href: '/meet-the-team/lisa-cordova/', photo: '/images/team-members/lisa-cordova-red-rocks-fire-protection-services.webp', linkedinUrl: 'https://www.linkedin.com/in/lisa-cordova-032b2995/' },
   { role: 'Inspections Coordinator',  name: 'Alicia Plescia',  href: '/meet-the-team/alicia-plescia/', photo: '/images/team-members/alicia-plescia-red-rocks-fire-protection-services.webp', linkedinUrl: 'https://www.linkedin.com/company/red-rocks-fire-protection-inc/' },
   { role: 'Lead – Sprinklers',        name: 'Dale Litreal',    href: '/meet-the-team/dale-litreal/', photo: '/images/team-members/dale-litreal-red-rocks-fire-protection-services.webp', linkedinUrl: 'https://www.linkedin.com/company/red-rocks-fire-protection-inc/' },

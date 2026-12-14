@@ -3,6 +3,8 @@
   "redirects": [
     { "source": "/contact-us", "destination": "/contact", "permanent": true },
     { "source": "/contact-us/", "destination": "/contact", "permanent": true },
+    { "source": "/meet-the-team/nick-ayde", "destination": "/meet-the-team/", "statusCode": 301 },
+    { "source": "/meet-the-team/nick-ayde/", "destination": "/meet-the-team/", "statusCode": 301 },
     {
       "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "^red-rocks-fire\\.vercel\\.app$" }],

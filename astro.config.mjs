@@ -20,6 +20,7 @@ const SITE = 'https://www.rrfps.com';
  *                              defensively in case one is ever renamed
  *   - /index-2/              — Avelon demo replica, not a public page
  *   - redirect stubs         — old URLs that meta-refresh / 301 elsewhere
+ *                              (includes removed /meet-the-team/nick-ayde/)
  *   - /thank-you/            — post-submit confirmation (also noindex)
  *   - /fire-reports/         — hidden report lookup; still works by direct
  *                              URL but is unlinked and noindex, nofollow
@@ -30,6 +31,7 @@ const SITEMAP_EXCLUDE = [
   /^\/index-2\/?$/,
   /^\/industries-we-serve\/?$/,
   /^\/about\/mission-vission-values\/?$/,
+  /^\/meet-the-team\/nick-ayde\/?$/,
   /^\/404\/?$/,
   /^\/thank-you\/?$/,
   /^\/fire-reports\/?$/,
@@ -56,6 +58,12 @@ export default defineConfig({
   // preview or branch *.vercel.app URLs.
   redirects: {
     '/contact-us': { status: 301, destination: '/contact' },
+    // Mirrors vercel.json. The adapter emits this as a real 301 in
+    // .vercel/output/config.json. The trailing-slash source is the same
+    // route to Astro, so /meet-the-team/nick-ayde/ is also listed in
+    // vercel.json. Those entries use statusCode 301 (not permanent: true,
+    // which Vercel serves as 308 — see the live /contact-us redirect).
+    '/meet-the-team/nick-ayde': { status: 301, destination: '/meet-the-team/' },
   },
   // Server-only secrets for /api/contact. Declared via astro:env so they are
   // read at request time on Vercel (never inlined into the bundle) and so a

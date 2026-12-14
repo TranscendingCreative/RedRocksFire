@@ -79,7 +79,7 @@ export const ROUTES = {
   meetTheTeam: '/meet-the-team',
   leadershipBrian: '/meet-the-team/brian-kakac',
   leadershipJeff: '/meet-the-team/jeff-kakac',
-  leadershipNick: '/meet-the-team/nick-ayde',
+  // /meet-the-team/nick-ayde 301s to /meet-the-team/ (vercel.json + Astro redirects).
   leadershipAlicia: '/meet-the-team/alicia-plescia',
   leadershipLisa: '/meet-the-team/lisa-cordova',
   leadershipDale: '/meet-the-team/dale-litreal',
